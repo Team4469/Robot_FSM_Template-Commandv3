@@ -7,6 +7,9 @@ copy when the real robot needs more.
 
 Built for WPILib 2027 (alpha 8), Commands v3, Phoenix 6 (Pro features on) and LimelightLib 2.
 
+The full documentation is in [`docs/`](docs/README.md), published to the team's RAID Docs
+GitBook site (see [Maintaining these docs](docs/reference/maintaining-these-docs.md)).
+
 ## Where things are
 
 Start with [`Robot.java`](src/main/java/first/robot/Robot.java): its header has the same map

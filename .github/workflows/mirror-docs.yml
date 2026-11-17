@@ -1,0 +1,59 @@
+# One-way mirror of docs/ into the RAID Docs site repo (Team4469/RAID_Docs).
+# This repo is the source of truth: anything in the target directory that isn't
+# in docs/ is deleted on the next sync, including edits made in the GitBook UI.
+name: Mirror docs to RAID Docs
+
+on:
+  push:
+    branches: [main]
+    paths: ["docs/**"]
+  workflow_dispatch:
+
+concurrency:
+  group: mirror-docs
+  cancel-in-progress: false
+
+env:
+  TARGET_REPO: Team4469/RAID_Docs
+  TARGET_BRANCH: main
+  # Directory the Commands V3 State Machine section reads from, per gitbook-docs.yaml in RAID_Docs.
+  TARGET_DIR: commands-v3-state-machine
+
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the robot template
+        uses: actions/checkout@v4
+        with:
+          path: src
+
+      - name: Check out RAID Docs
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ env.TARGET_REPO }}
+          ref: ${{ env.TARGET_BRANCH }}
+          token: ${{ secrets.RAID_DOCS_TOKEN }}
+          path: dest
+
+      - name: Sync docs/
+        run: |
+          mkdir -p "dest/$TARGET_DIR"
+          rsync -a --delete src/docs/ "dest/$TARGET_DIR/"
+
+      - name: Commit and push
+        working-directory: dest
+        run: |
+          git add -A "$TARGET_DIR"
+          if git diff --cached --quiet; then
+            echo "No docs changes to mirror."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Mirror Robot Template docs from ${GITHUB_REPOSITORY}@${GITHUB_SHA::7}"
+          # GitBook also pushes to this branch; rebase once if it got there first.
+          git push origin "HEAD:$TARGET_BRANCH" || {
+            git pull --rebase origin "$TARGET_BRANCH"
+            git push origin "HEAD:$TARGET_BRANCH"
+          }
