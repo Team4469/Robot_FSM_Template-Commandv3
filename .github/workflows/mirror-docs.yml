@@ -17,7 +17,7 @@ env:
   TARGET_REPO: Team4469/RAID_Docs
   TARGET_BRANCH: main
   # Directory the Commands V3 State Machine section reads from, per gitbook-docs.yaml in RAID_Docs.
-  TARGET_DIR: commands-v3-state-machine
+  TARGET_DIR: robot-template
 
 jobs:
   mirror:

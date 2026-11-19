@@ -7,16 +7,16 @@ These docs live in the `docs/` folder of the [robot template repository](https:/
 ```mermaid
 flowchart LR
     A[docs/ in this repo] -- push to main --> B[GitHub Action<br/>mirror-docs.yml]
-    B -- rsync --> C[Team4469/RAID_Docs<br/>commands-v3-state-machine/]
+    B -- rsync --> C[Team4469/RAID_Docs<br/>robot-template/]
     C -- Git Sync --> D[RAID Docs on GitBook]
 ```
 
 1. A push to `main` that changes anything under `docs/` runs the **Mirror docs to RAID Docs** workflow (`.github/workflows/mirror-docs.yml`). You can also run it by hand from the repository's **Actions** tab.
-2. The workflow copies `docs/` into the `commands-v3-state-machine/` folder of the `Team4469/RAID_Docs` repository and pushes.
+2. The workflow copies `docs/` into the `robot-template/` folder of the `Team4469/RAID_Docs` repository and pushes.
 3. GitBook's Git Sync picks up the change and publishes it.
 
 {% hint style="warning" %}
-The mirror is **one way**. This repository is the source of truth: anything in `commands-v3-state-machine/` that isn't in `docs/` is deleted on the next sync, **including edits made in the GitBook editor**. Always edit the files here.
+The mirror is **one way**. This repository is the source of truth: anything in `robot-template/` that isn't in `docs/` is deleted on the next sync, **including edits made in the GitBook editor**. Always edit the files here.
 {% endhint %}
 
 ## Editing a page
@@ -46,21 +46,21 @@ The code's header comments are the first place to document something. These docs
 The sync needs three things. If you're setting up a new copy of this template, or the sync isn't running:
 
 1. **A `RAID_DOCS_TOKEN` secret** in this repository (**Settings › Secrets and variables › Actions**): a token with write access to `Team4469/RAID_Docs`. It can be the same token the RAIDParts repository uses.
-2. **A section in RAID Docs' `gitbook-docs.yaml`** whose space reads from the `commands-v3-state-machine` folder. It's the **Commands V3 State Machine** section (`section-12`), inside the **Controls Docs** group:
+2. **A section in RAID Docs' `gitbook-docs.yaml`** whose space reads from the `robot-template` folder. It's the **Robot Template: Commands v3** section (`section-12`), inside the **Controls** group:
 
    ```yaml
    - type: section
      key: section-12
-     title: Commands V3 State Machine
-     path: commands-v3-state-machine
+     title: "Robot Template: Commands v3"
+     path: robot-template
      children:
        - type: space
          key: space-12
-         title: Commands V3 State Machine
-         path: commands-v3-state-machine
+         title: "Robot Template: Commands v3"
+         path: robot-template
          default: true
          content:
-           directory: ./commands-v3-state-machine
+           directory: ./robot-template
    ```
 
    The folder name must match `TARGET_DIR` in `.github/workflows/mirror-docs.yml`.
