@@ -1,3 +1,7 @@
+# Disclaimer
+This repo is fully AI written with human steering to drive to a simple FSM template. RAID Robotics takes no responsibility for the accuracy or structure of this code. 
+
+
 # Robot Template (Commands v3)
 
 A starting point for a season's robot code: a CTRE swerve drive, two placeholder mechanisms run
